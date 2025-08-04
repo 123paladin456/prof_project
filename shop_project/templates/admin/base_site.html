@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block branding %}
+    <h1 id="site-name">
+        <a href="{% url 'admin:index' %}">
+            <img src="{% static 'images/logo.png' %}" alt="Логотип" style="max-height: 40px;">
+            Магазин
+        </a>
+    </h1>
+{% endblock %}
+
+{% block extrastyle %}
+    <style>
+        :root {
+            --primary-bg: #007bff;
+            --secondary-bg: #f8f9fa;
+        }
+        #header {
+            background: var(--secondary-bg);
+            border-bottom: 2px solid var(--primary-bg);
+        }
+        .module h2, .module caption, .inline-group h2 {
+            background: var(--primary-bg);
+        }
+    </style>
+{% endblock %}

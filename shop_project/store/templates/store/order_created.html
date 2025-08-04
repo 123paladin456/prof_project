@@ -1,0 +1,17 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+    <div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="card shadow-lg p-5">
+            <h1 class="display-4 text-success">Thank You!</h1>
+            <p class="lead">Your order has been successfully placed.</p>
+            <hr class="my-4">
+            <p>Your order number is:</p>
+            <h2 class="display-5"><strong>{{ order.id }}</strong></h2>
+            <p class="mt-4">We have sent a confirmation email to you. You can track the status of your order in your account.</p>
+            <a href="{% url 'home' %}" class="btn btn-primary btn-lg mt-3">Continue Shopping</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
