@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     'store',
     'django_filters',
     'widget_tweaks',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [

@@ -36,3 +36,30 @@ body.dark-mode .form-control:focus {
     color: #e0e0e0;
     border-color: #80bdff;
 }
+
+body.dark-mode .navbar {
+    background-color: #1e1e1e !important;
+}
+
+body.dark-mode .navbar-dark .navbar-brand {
+    color: #e0e0e0;
+}
+
+body.dark-mode .navbar-dark .nav-link {
+    color: #e0e0e0;
+}
+
+body.dark-mode .btn-outline-light {
+    color: #e0e0e0;
+    border-color: #e0e0e0;
+}
+
+body.dark-mode .btn-outline-light:hover {
+    color: #121212;
+    background-color: #e0e0e0;
+    border-color: #e0e0e0;
+}
+
+body.dark-mode .footer {
+    background-color: #1e1e1e !important;
+}

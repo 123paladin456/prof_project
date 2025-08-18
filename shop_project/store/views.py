@@ -5,13 +5,32 @@ from .filters import ProductFilter
 from .forms import OrderForm
 
 
+from django.shortcuts import render, get_object_or_404, redirect
+from django.http import JsonResponse
+from .models import Product, Category, Cart, CartItem, Order, OrderItem
+from .filters import ProductFilter
+from .forms import OrderForm
+
+
 def _get_cart(request):
-    cart_id = request.session.get('cart_id')
-    if cart_id:
-        cart = get_object_or_404(Cart, id=cart_id)
+    if request.user.is_authenticated:
+        cart, created = Cart.objects.get_or_create(user=request.user)
+        if 'cart_id' in request.session:
+            session_cart = Cart.objects.get(id=request.session['cart_id'])
+            for item in session_cart.cartitem_set.all():
+                cart_item, created = CartItem.objects.get_or_create(cart=cart, product=item.product)
+                if not created:
+                    cart_item.quantity += item.quantity
+                cart_item.save()
+            session_cart.delete()
+            del request.session['cart_id']
     else:
-        cart = Cart.objects.create()
-        request.session['cart_id'] = cart.id
+        cart_id = request.session.get('cart_id')
+        if cart_id:
+            cart = get_object_or_404(Cart, id=cart_id)
+        else:
+            cart = Cart.objects.create()
+            request.session['cart_id'] = cart.id
     return cart
 
 
@@ -128,6 +147,7 @@ def register(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
+            _get_cart(request) # Merge session cart with user cart
             return redirect('home')
     else:
         form = UserCreationForm()
